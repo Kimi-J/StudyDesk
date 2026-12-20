@@ -1,0 +1,34 @@
+[package]
+name = "study-workbench"
+version = "1.0.0"
+description = "知行学习工作台 — 翻页时钟、专注计时、日历文件归档、15天间隔复习与本地备份"
+authors = ["StudyWorkbench"]
+edition = "2021"
+
+[lib]
+name = "study_workbench_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled", "backup"] }
+sha2 = "0.10"
+chrono = { version = "0.4", features = ["serde"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+walkdir = "2"
+opener = "0.7"
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

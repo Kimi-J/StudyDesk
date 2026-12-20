@@ -1,0 +1,272 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "HarmonyOS Sans SC", "MiSans", "Segoe UI Variable Text", "PingFang SC", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Mono", "SF Mono", Consolas, monospace;
+
+    /* Quiet Studio Light ("素纸") */
+    --bg-canvas: #f7f7f5;
+    --bg-sidebar: #f1f1ee;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f3f3ef;
+    --bg-hover: #ecece7;
+    --border-hairline: #e5e5e0;
+    --border-strong: #d4d4cd;
+    --text-primary: #18181b;
+    --text-secondary: #52525b;
+    --text-muted: #8a8a93;
+    --accent-ink: #18181b;
+    --accent-ink-fg: #ffffff;
+  }
+
+  .dark {
+    /* Quiet Studio Dark ("墨岩" — true neutral graphite, zero neon) */
+    --bg-canvas: #0e0f11;
+    --bg-sidebar: #121316;
+    --bg-surface: #16171a;
+    --bg-subtle: #1c1e22;
+    --bg-hover: #23252a;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text-primary: #ededee;
+    --text-secondary: #a0a2a9;
+    --text-muted: #686b73;
+    --accent-ink: #ededee;
+    --accent-ink-fg: #111214;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ultra-quiet native scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 128, 0.22);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 128, 0.4);
+}
+
+/* Architectural crisp surface — subtle hairline, zero bubbly glow */
+.studio-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+}
+
+.dark .studio-panel {
+  box-shadow: none;
+}
+
+/* Primary restrained monochrome button */
+.btn-ink {
+  background-color: var(--accent-ink);
+  color: var(--accent-ink-fg);
+  transition: opacity 150ms ease, transform 120ms ease;
+}
+.btn-ink:hover {
+  opacity: 0.88;
+}
+.btn-ink:active {
+  transform: scale(0.985);
+}
+
+/* Secondary crisp hairline button */
+.btn-hairline {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+.btn-hairline:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+.btn-hairline:active {
+  transform: scale(0.985);
+}
+
+/* ============================================================================
+   Precision 3D Mechanical Split-Flap Flip Clock (GPU Composited, 60/120fps)
+   Inspired by Braun / Twemco / Dieter Rams industrial design
+   ============================================================================ */
+
+.flip-unit {
+  position: relative;
+  perspective: 1400px;
+  border-radius: 10px;
+  user-select: none;
+  transform: translateZ(0);
+}
+
+.flip-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-half-top {
+  top: 0;
+  align-items: flex-end;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.28);
+}
+
+.flip-half-bottom {
+  bottom: 0;
+  align-items: flex-start;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.flip-digit-text {
+  display: block;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.flip-half-top .flip-digit-text {
+  transform: translateY(50%);
+}
+
+.flip-half-bottom .flip-digit-text {
+  transform: translateY(-50%);
+}
+
+.flip-flap-top {
+  transform-origin: 50% 100%;
+  z-index: 4;
+  will-change: transform;
+  animation: flipFoldTop 250ms cubic-bezier(0.4, 0, 0.9, 0.35) forwards;
+}
+
+.flip-flap-top::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.36));
+  opacity: 0;
+  animation: flipShadowIn 250ms cubic-bezier(0.4, 0, 0.9, 0.35) forwards;
+  pointer-events: none;
+}
+
+.flip-flap-bottom {
+  transform-origin: 50% 0%;
+  transform: rotateX(90deg);
+  z-index: 5;
+  will-change: transform;
+  animation: flipUnfoldBottom 270ms 235ms cubic-bezier(0.14, 0.45, 0.26, 1) forwards;
+}
+
+.flip-flap-bottom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.3));
+  opacity: 1;
+  animation: flipShadowOut 270ms 235ms cubic-bezier(0.14, 0.45, 0.26, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes flipFoldTop {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes flipUnfoldBottom {
+  0% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes flipShadowIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes flipShadowOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Precision hairline mechanical seam */
+.flip-hinge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  z-index: 8;
+  background: rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+}
+
+.flip-hinge::before,
+.flip-hinge::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 3px;
+  height: 9px;
+  border-radius: 1px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.flip-hinge::before {
+  left: 4px;
+}
+
+.flip-hinge::after {
+  right: 4px;
+}
