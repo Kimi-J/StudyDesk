@@ -6,35 +6,54 @@
     --font-sans: "HarmonyOS Sans SC", "MiSans", "Segoe UI Variable Text", "PingFang SC", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
     --font-mono: "JetBrains Mono", "Cascadia Mono", "SF Mono", Consolas, monospace;
 
-    /* Quiet Studio Light ("素纸") */
-    --bg-canvas: #f7f7f5;
-    --bg-sidebar: #f1f1ee;
+    /* 晨露素笺 · Fresh Healing Light */
+    --bg-canvas: #f3f7f4;
+    --bg-sidebar: #ebf2ed;
     --bg-surface: #ffffff;
-    --bg-subtle: #f3f3ef;
-    --bg-hover: #ecece7;
-    --border-hairline: #e5e5e0;
-    --border-strong: #d4d4cd;
-    --text-primary: #18181b;
-    --text-secondary: #52525b;
-    --text-muted: #8a8a93;
-    --accent-ink: #18181b;
-    --accent-ink-fg: #ffffff;
+    --bg-subtle: #f4f8f5;
+    --bg-hover: #e7f0ea;
+    --border-hairline: #dce7e0;
+    --border-strong: #c4d7cb;
+    --text-primary: #1d2b24;
+    --text-secondary: #4c6257;
+    --text-muted: #7d9286;
+
+    /* Healing Botanical Accents */
+    --accent: #2f7d63;
+    --accent-hover: #256852;
+    --accent-soft: #e6f3ec;
+    --accent-fg: #ffffff;
+
+    --warm: #c57835;
+    --warm-soft: #fdf2e6;
+
+    --sky: #447ca4;
+    --sky-soft: #eaf3fa;
   }
 
   .dark {
-    /* Quiet Studio Dark ("墨岩" — true neutral graphite, zero neon) */
-    --bg-canvas: #0e0f11;
-    --bg-sidebar: #121316;
-    --bg-surface: #16171a;
-    --bg-subtle: #1c1e22;
-    --bg-hover: #23252a;
-    --border-hairline: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.16);
-    --text-primary: #ededee;
-    --text-secondary: #a0a2a9;
-    --text-muted: #686b73;
-    --accent-ink: #ededee;
-    --accent-ink-fg: #111214;
+    /* 夜雨松窗 · Cozy Healing Dark */
+    --bg-canvas: #111715;
+    --bg-sidebar: #151c19;
+    --bg-surface: #1a221f;
+    --bg-subtle: #202a26;
+    --bg-hover: #26322d;
+    --border-hairline: rgba(188, 220, 203, 0.1);
+    --border-strong: rgba(188, 220, 203, 0.2);
+    --text-primary: #e9f1ec;
+    --text-secondary: #a2b4aa;
+    --text-muted: #71857b;
+
+    --accent: #5cb796;
+    --accent-hover: #4ea887;
+    --accent-soft: rgba(92, 183, 150, 0.14);
+    --accent-fg: #0e1714;
+
+    --warm: #e0a45a;
+    --warm-soft: rgba(224, 164, 90, 0.14);
+
+    --sky: #72a9d1;
+    --sky-soft: rgba(114, 169, 209, 0.14);
   }
 
   html,
@@ -56,47 +75,79 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Ultra-quiet native scrollbars */
+/* Gentle sunlit mist canvas atmosphere */
+.healing-canvas {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 70% 45% at 88% -8%, rgba(126, 189, 158, 0.13), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 12% 108%, rgba(232, 189, 138, 0.11), transparent 70%);
+}
+
+.dark .healing-canvas {
+  background-image:
+    radial-gradient(ellipse 65% 45% at 86% -10%, rgba(92, 183, 150, 0.08), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 10% 108%, rgba(224, 164, 90, 0.06), transparent 70%);
+}
+
+/* Soft botanical scrollbars */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(120, 120, 128, 0.22);
-  border-radius: 3px;
+  background: rgba(76, 114, 95, 0.22);
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(120, 120, 128, 0.4);
+  background: rgba(76, 114, 95, 0.4);
 }
 
-/* Architectural crisp surface — subtle hairline, zero bubbly glow */
+/* Fresh tactile card — warm porcelain surface with subtle botanical depth */
 .studio-panel {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+  box-shadow: 0 2px 10px -4px rgba(29, 54, 42, 0.06), 0 1px 2px rgba(29, 54, 42, 0.03);
 }
 
 .dark .studio-panel {
-  box-shadow: none;
+  box-shadow: 0 4px 16px -8px rgba(0, 0, 0, 0.45);
 }
 
-/* Primary restrained monochrome button */
-.btn-ink {
-  background-color: var(--accent-ink);
-  color: var(--accent-ink-fg);
-  transition: opacity 150ms ease, transform 120ms ease;
+/* Primary healing sage button */
+.btn-sage {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: 0 1px 2px rgba(29, 64, 50, 0.12);
+  transition: background-color 160ms ease, transform 130ms ease, box-shadow 160ms ease;
 }
-.btn-ink:hover {
-  opacity: 0.88;
+.btn-sage:hover {
+  background-color: var(--accent-hover);
+  box-shadow: 0 4px 12px -4px rgba(47, 125, 99, 0.35);
 }
-.btn-ink:active {
-  transform: scale(0.985);
+.btn-sage:active {
+  transform: scale(0.98);
 }
 
-/* Secondary crisp hairline button */
+/* Soft tinted sage secondary button */
+.btn-sage-soft {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+.btn-sage-soft:hover {
+  filter: brightness(0.96);
+}
+.dark .btn-sage-soft:hover {
+  filter: brightness(1.12);
+}
+.btn-sage-soft:active {
+  transform: scale(0.98);
+}
+
+/* Clean tactile hairline button */
 .btn-hairline {
   background-color: var(--bg-surface);
   color: var(--text-primary);
@@ -108,18 +159,33 @@
   border-color: var(--border-strong);
 }
 .btn-hairline:active {
-  transform: scale(0.985);
+  transform: scale(0.98);
+}
+
+/* Gentle breathing animation for nature motif & active indicator */
+@keyframes gentleBreathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+.animate-breathe {
+  animation: gentleBreathe 4.2s ease-in-out infinite;
 }
 
 /* ============================================================================
-   Precision 3D Mechanical Split-Flap Flip Clock (GPU Composited, 60/120fps)
-   Inspired by Braun / Twemco / Dieter Rams industrial design
+   Silky 3D Mechanical Split-Flap Flip Clock (GPU Composited, 60/120fps)
    ============================================================================ */
 
 .flip-unit {
   position: relative;
   perspective: 1400px;
-  border-radius: 10px;
+  border-radius: 12px;
   user-select: none;
   transform: translateZ(0);
 }
@@ -141,7 +207,7 @@
   align-items: flex-end;
   border-top-left-radius: inherit;
   border-top-right-radius: inherit;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.28);
+  border-bottom: 1px solid rgba(25, 45, 36, 0.16);
 }
 
 .flip-half-bottom {
@@ -149,14 +215,14 @@
   align-items: flex-start;
   border-bottom-left-radius: inherit;
   border-bottom-right-radius: inherit;
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .flip-digit-text {
   display: block;
   line-height: 1;
   font-weight: 600;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -172,16 +238,16 @@
   transform-origin: 50% 100%;
   z-index: 4;
   will-change: transform;
-  animation: flipFoldTop 250ms cubic-bezier(0.4, 0, 0.9, 0.35) forwards;
+  animation: flipFoldTop 260ms cubic-bezier(0.38, 0.02, 0.9, 0.35) forwards;
 }
 
 .flip-flap-top::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.36));
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(18, 32, 26, 0.28));
   opacity: 0;
-  animation: flipShadowIn 250ms cubic-bezier(0.4, 0, 0.9, 0.35) forwards;
+  animation: flipShadowIn 260ms cubic-bezier(0.38, 0.02, 0.9, 0.35) forwards;
   pointer-events: none;
 }
 
@@ -190,56 +256,39 @@
   transform: rotateX(90deg);
   z-index: 5;
   will-change: transform;
-  animation: flipUnfoldBottom 270ms 235ms cubic-bezier(0.14, 0.45, 0.26, 1) forwards;
+  animation: flipUnfoldBottom 280ms 245ms cubic-bezier(0.15, 0.48, 0.25, 1) forwards;
 }
 
 .flip-flap-bottom::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.3));
+  background: linear-gradient(to top, rgba(0, 0, 0, 0), rgba(18, 32, 26, 0.22));
   opacity: 1;
-  animation: flipShadowOut 270ms 235ms cubic-bezier(0.14, 0.45, 0.26, 1) forwards;
+  animation: flipShadowOut 280ms 245ms cubic-bezier(0.15, 0.48, 0.25, 1) forwards;
   pointer-events: none;
 }
 
 @keyframes flipFoldTop {
-  0% {
-    transform: rotateX(0deg);
-  }
-  100% {
-    transform: rotateX(-90deg);
-  }
+  0% { transform: rotateX(0deg); }
+  100% { transform: rotateX(-90deg); }
 }
 
 @keyframes flipUnfoldBottom {
-  0% {
-    transform: rotateX(90deg);
-  }
-  100% {
-    transform: rotateX(0deg);
-  }
+  0% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
 }
 
 @keyframes flipShadowIn {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
+  0% { opacity: 0; }
+  100% { opacity: 1; }
 }
 
 @keyframes flipShadowOut {
-  0% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
+  0% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
-/* Precision hairline mechanical seam */
 .flip-hinge {
   position: absolute;
   left: 0;
@@ -248,7 +297,7 @@
   height: 1.5px;
   margin-top: -0.75px;
   z-index: 8;
-  background: rgba(0, 0, 0, 0.42);
+  background: rgba(25, 45, 36, 0.22);
   pointer-events: none;
 }
 
@@ -259,14 +308,9 @@
   top: -4px;
   width: 3px;
   height: 9px;
-  border-radius: 1px;
-  background: rgba(0, 0, 0, 0.45);
+  border-radius: 1.5px;
+  background: rgba(25, 45, 36, 0.28);
 }
 
-.flip-hinge::before {
-  left: 4px;
-}
-
-.flip-hinge::after {
-  right: 4px;
-}
+.flip-hinge::before { left: 5px; }
+.flip-hinge::after { right: 5px; }

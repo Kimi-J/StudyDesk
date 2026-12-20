@@ -61,7 +61,7 @@ export const SearchModal: React.FC = () => {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.14 }}
           onClick={() => setSearchOpen(false)}
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/35 px-4 pt-[12vh] backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#182921]/28 px-4 pt-[12vh] backdrop-blur-[2px]"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.98, y: -6 }}
@@ -69,54 +69,54 @@ export const SearchModal: React.FC = () => {
             exit={{ opacity: 0, scale: 0.98, y: -4 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl"
+            className="w-full max-w-xl overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl"
           >
-            <div className="flex items-center gap-2.5 border-b border-[var(--border-hairline)] px-4 py-3">
-              <Search className="h-4 w-4 text-[var(--text-muted)]" />
+            <div className="flex items-center gap-2.5 border-b border-[var(--border-hairline)] px-4 py-3.5">
+              <Search className="h-4 w-4 text-[var(--accent)]" />
               <input
                 ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜索文件名、笔记、标签、任务或日期..."
+                placeholder="搜索学习文件、笔记、标签、任务或日期..."
                 className="flex-1 bg-transparent text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)]"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
-                  className="rounded p-1 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                  className="rounded-md p-1 text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
               )}
-              <kbd className="rounded border border-[var(--border-hairline)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+              <kbd className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
                 ESC
               </kbd>
             </div>
 
-            <div className="max-h-[58vh] overflow-y-auto p-2.5">
+            <div className="max-h-[58vh] overflow-y-auto p-3">
               {!query.trim() ? (
                 <div className="py-10 text-center text-xs text-[var(--text-muted)]">
-                  输入关键词检索本地 SQLite 档案库；点击任意文件名直接用系统默认程序打开实际文件。
+                  输入关键词即可查找本地资料、日记与任务；点击任意文件名直接用系统默认程序打开实际文件。
                 </div>
               ) : loading ? (
-                <div className="py-10 text-center text-xs text-[var(--text-muted)]">检索中...</div>
+                <div className="py-10 text-center text-xs text-[var(--text-muted)]">正在检索档案库...</div>
               ) : !hasResults ? (
-                <div className="py-10 text-center text-xs text-[var(--text-muted)]">未找到「{query}」相关内容</div>
+                <div className="py-10 text-center text-xs text-[var(--text-muted)]">未找到与「{query}」相关的内容</div>
               ) : (
                 <div className="space-y-4">
                   {result.files.length > 0 && (
                     <div>
-                      <div className="mb-1 px-2 text-[10px] font-medium tracking-wider text-[var(--text-muted)] uppercase">
-                        本地文件
+                      <div className="mb-1.5 px-2 text-[11px] font-semibold text-[var(--text-muted)]">
+                        本地学习文件
                       </div>
-                      <div className="space-y-0.5">
+                      <div className="space-y-1">
                         {result.files.map((file) => {
                           const st = getFileTypeStyle(file.extension);
                           return (
                             <div
                               key={file.id}
-                              className="group flex items-center justify-between gap-2 rounded-md px-2.5 py-2 transition-colors hover:bg-[var(--bg-subtle)]"
+                              className="group flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 transition-colors hover:bg-[var(--bg-subtle)]"
                             >
                               <button
                                 type="button"
@@ -128,18 +128,17 @@ export const SearchModal: React.FC = () => {
                               >
                                 <span
                                   className={cn(
-                                    "flex h-5 shrink-0 items-center gap-1 rounded px-1.5 font-mono text-[10px]",
+                                    "flex h-6 w-9 shrink-0 items-center justify-center rounded-md font-mono text-[10px] font-semibold",
                                     st.bg,
                                     st.text
                                   )}
                                 >
-                                  <span className={cn("h-1.5 w-1.5 rounded-full", st.dot)} />
                                   {st.label}
                                 </span>
                                 <div className="min-w-0 flex-1">
-                                  <div className="flex items-center gap-1 text-[13px] font-medium text-[var(--text-primary)] group-hover:underline underline-offset-4">
+                                  <div className="flex items-center gap-1 text-[13px] font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] group-hover:underline underline-offset-4">
                                     <span className="truncate">{file.fileName}</span>
-                                    <ArrowUpRight className="h-3 w-3 shrink-0 text-[var(--text-muted)]" />
+                                    <ArrowUpRight className="h-3 w-3 shrink-0 text-[var(--accent)]" />
                                   </div>
                                   <div className="text-[11px] text-[var(--text-muted)] tabular-nums">
                                     归档 {file.studyDate} · 复习 {file.reviewDueDate} · {formatBytes(file.fileSize)}
@@ -152,9 +151,9 @@ export const SearchModal: React.FC = () => {
                                   openCalendarDate(file.studyDate);
                                   setSearchOpen(false);
                                 }}
-                                className="shrink-0 rounded px-2 py-1 text-[11px] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+                                className="shrink-0 rounded-md px-2 py-1 text-[11px] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
                               >
-                                当日
+                                查看当日
                               </button>
                             </div>
                           );
@@ -165,10 +164,10 @@ export const SearchModal: React.FC = () => {
 
                   {result.notes.length > 0 && (
                     <div>
-                      <div className="mb-1 px-2 text-[10px] font-medium tracking-wider text-[var(--text-muted)] uppercase">
+                      <div className="mb-1.5 px-2 text-[11px] font-semibold text-[var(--text-muted)]">
                         学习笔记
                       </div>
-                      <div className="space-y-0.5">
+                      <div className="space-y-1">
                         {result.notes.map((n) => (
                           <button
                             key={n.studyDate}
@@ -177,9 +176,9 @@ export const SearchModal: React.FC = () => {
                               openCalendarDate(n.studyDate);
                               setSearchOpen(false);
                             }}
-                            className="flex w-full items-start gap-2.5 rounded-md px-2.5 py-2 text-left transition-colors hover:bg-[var(--bg-subtle)]"
+                            className="flex w-full items-start gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-[var(--bg-subtle)]"
                           >
-                            <FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
+                            <FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center justify-between text-xs font-medium text-[var(--text-primary)]">
                                 <span className="truncate">{n.title || `${n.studyDate} 笔记`}</span>
@@ -195,10 +194,10 @@ export const SearchModal: React.FC = () => {
 
                   {result.tasks.length > 0 && (
                     <div>
-                      <div className="mb-1 px-2 text-[10px] font-medium tracking-wider text-[var(--text-muted)] uppercase">
-                        任务
+                      <div className="mb-1.5 px-2 text-[11px] font-semibold text-[var(--text-muted)]">
+                        学习任务
                       </div>
-                      <div className="space-y-0.5">
+                      <div className="space-y-1">
                         {result.tasks.map((t) => (
                           <button
                             key={t.id}
@@ -207,11 +206,11 @@ export const SearchModal: React.FC = () => {
                               openCalendarDate(t.taskDate);
                               setSearchOpen(false);
                             }}
-                            className="flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left transition-colors hover:bg-[var(--bg-subtle)]"
+                            className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-[var(--bg-subtle)]"
                           >
                             <div className="flex min-w-0 items-center gap-2">
                               {t.completed ? (
-                                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
+                                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
                               ) : (
                                 <Circle className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
                               )}

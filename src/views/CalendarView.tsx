@@ -1,13 +1,17 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  BellRing,
+  BookOpen,
   Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Circle,
+  Clock,
   FilePlus2,
   FolderPlus,
+  Leaf,
   Pencil,
   Plus,
   Save,
@@ -189,8 +193,8 @@ export const CalendarView: React.FC = () => {
       refreshAll();
       pushToast({
         type: "success",
-        title: `已创建 ${created.fileName}`,
-        description: "正在用系统默认程序打开实际文件",
+        title: `已于 ${selectedCalendarDate} 创建 ${created.fileName}`,
+        description: "正在调用系统默认程序打开实际文件",
       });
       openFileInSystem(created.id, created.fileName);
     } catch (err) {
@@ -215,75 +219,84 @@ export const CalendarView: React.FC = () => {
 
   return (
     <div className="flex h-full flex-col gap-4 overflow-y-auto p-5 min-[1160px]:flex-row min-[1160px]:overflow-hidden lg:gap-5 lg:p-6">
-      {/* LEFT: Crisp Architectural Monthly Calendar */}
-      <div className="studio-panel flex h-[590px] min-h-[590px] min-w-0 shrink-0 flex-col overflow-hidden rounded-lg p-4 min-[1160px]:h-auto min-[1160px]:min-h-0 min-[1160px]:flex-1 sm:p-5">
+      {/* LEFT: Botanical Growth Monthly Calendar */}
+      <div className="studio-panel flex h-[590px] min-h-[590px] min-w-0 shrink-0 flex-col overflow-hidden rounded-xl p-4 min-[1160px]:h-auto min-[1160px]:min-h-0 min-[1160px]:flex-1 sm:p-5">
         {/* Toolbar */}
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex items-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-0.5">
+            <div className="flex items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-0.5">
               <button
                 type="button"
                 onClick={() => navigateMonth(-1)}
-                className="flex h-7 w-7 items-center justify-center rounded text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
+                className="flex h-7 w-7 items-center justify-center rounded-md text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--accent)]"
               >
-                <ChevronLeft className="h-3.5 w-3.5" />
+                <ChevronLeft className="h-4 w-4" />
               </button>
-              <div className="min-w-[104px] text-center text-xs font-semibold text-[var(--text-primary)] tabular-nums">
+              <div className="min-w-[108px] text-center text-xs font-semibold text-[var(--text-primary)] tabular-nums">
                 {viewYear} 年 {viewMonth + 1} 月
               </div>
               <button
                 type="button"
                 onClick={() => navigateMonth(1)}
-                className="flex h-7 w-7 items-center justify-center rounded text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]"
+                className="flex h-7 w-7 items-center justify-center rounded-md text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--accent)]"
               >
-                <ChevronRight className="h-3.5 w-3.5" />
+                <ChevronRight className="h-4 w-4" />
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={jumpToToday}
-              className="btn-hairline h-8 rounded-md px-2.5 text-xs font-medium"
-            >
-              今天
+            <button type="button" onClick={jumpToToday} className="btn-sage-soft h-8 rounded-lg px-3 text-xs font-semibold">
+              回到今天
             </button>
           </div>
 
-          <div className="flex items-center gap-3 font-mono text-[11px] text-[var(--text-muted)] tabular-nums">
-            <span>归档 {monthStats.files}</span>
-            <span>·</span>
-            <span>笔记 {monthStats.noteDays} 天</span>
-            <span>·</span>
-            <span>专注 {monthStats.focusMin}m</span>
+          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+            <span className="rounded-md bg-[var(--accent-soft)] px-2.5 py-1 font-medium text-[var(--accent)] tabular-nums">
+              归档 {monthStats.files} 份
+            </span>
+            <span className="rounded-md bg-[var(--bg-subtle)] px-2.5 py-1 font-medium text-[var(--text-secondary)] tabular-nums">
+              笔记 {monthStats.noteDays} 天
+            </span>
+            <span className="rounded-md bg-[var(--sky-soft)] px-2.5 py-1 font-medium text-[var(--sky)] tabular-nums">
+              专注 {monthStats.focusMin}m
+            </span>
           </div>
         </div>
 
         {/* Weekday Headers */}
-        <div className="mb-1.5 grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-[var(--text-muted)]">
-          {WEEKDAYS.map((w) => (
-            <div key={w} className="py-1">
+        <div className="mb-1.5 grid grid-cols-7 gap-1.5 text-center text-[11px] font-medium text-[var(--text-muted)]">
+          {WEEKDAYS.map((w, idx) => (
+            <div key={w} className={cn("py-1", idx >= 5 && "text-[var(--warm)]/80")}>
               周{w}
             </div>
           ))}
         </div>
 
-        {/* 6-Week Grid */}
+        {/* Animated 6-Week Botanical Grid */}
         <div className="relative flex-1 overflow-hidden">
           <AnimatePresence mode="wait" initial={false} custom={slideDir}>
             <motion.div
               key={`${viewYear}-${viewMonth}`}
               custom={slideDir}
-              initial={{ opacity: 0, x: slideDir * 16 }}
+              initial={{ opacity: 0, x: slideDir * 18 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: slideDir * -16 }}
-              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              className="grid h-full grid-cols-7 grid-rows-6 gap-1"
+              exit={{ opacity: 0, x: slideDir * -18 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="grid h-full grid-cols-7 grid-rows-6 gap-1.5"
             >
               {gridCells.map((cell) => {
                 const s = summaries[cell.iso];
                 const isToday = cell.iso === today;
                 const isSelected = cell.iso === selectedCalendarDate;
-                const hasActivity = Boolean(s && (s.fileCount > 0 || s.hasNote || s.taskTotal > 0));
+                const activityLevel = s
+                  ? Math.min(3, s.fileCount + (s.hasNote ? 1 : 0) + (s.taskTotal > 0 ? 1 : 0))
+                  : 0;
+
+                const heatBg =
+                  activityLevel >= 3
+                    ? "bg-[#e3f2ea] dark:bg-[#5cb796]/[0.12] border-[#c4e0d1] dark:border-[#5cb796]/25"
+                    : activityLevel >= 1
+                    ? "bg-[#f1f8f4] dark:bg-[#5cb796]/[0.06] border-[#dbeae1] dark:border-white/[0.09]"
+                    : "bg-[var(--bg-surface)] border-[var(--border-hairline)]/80";
 
                 return (
                   <div
@@ -293,22 +306,19 @@ export const CalendarView: React.FC = () => {
                     tabIndex={0}
                     onKeyDown={(e) => e.key === "Enter" && setSelectedCalendarDate(cell.iso)}
                     className={cn(
-                      "group relative flex cursor-pointer flex-col overflow-hidden rounded-md border p-1.5 transition-colors duration-120",
+                      "group relative flex cursor-pointer flex-col overflow-hidden rounded-lg border p-1.5 transition-all duration-140",
                       !cell.inCurrentMonth && "opacity-40",
                       isSelected
-                        ? "border-[var(--text-primary)] bg-[var(--bg-subtle)]"
-                        : hasActivity
-                        ? "border-[var(--border-hairline)] bg-[var(--bg-subtle)]/55 hover:border-[var(--border-strong)]"
-                        : "border-[var(--border-hairline)]/65 bg-[var(--bg-surface)] hover:border-[var(--border-strong)]"
+                        ? "border-[var(--accent)] bg-[var(--accent-soft)]/55 ring-2 ring-[var(--accent)]/18"
+                        : cn(heatBg, "hover:border-[var(--accent)]/45")
                     )}
                   >
-                    {/* Top Row */}
                     <div className="flex items-center justify-between gap-1">
                       <span
                         className={cn(
-                          "flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-medium tabular-nums",
+                          "flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-semibold tabular-nums",
                           isToday
-                            ? "bg-[var(--accent-ink)] text-[var(--accent-ink-fg)] font-semibold"
+                            ? "bg-[var(--accent)] text-[var(--accent-fg)] shadow-2xs"
                             : "text-[var(--text-primary)]"
                         )}
                       >
@@ -319,13 +329,13 @@ export const CalendarView: React.FC = () => {
                         {s?.hasNote && (
                           <span
                             title={`有笔记：${s.noteExcerpt}`}
-                            className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600/75 dark:bg-emerald-400/75"
+                            className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
                           />
                         )}
                         {s && s.reviewDueCount > 0 && (
                           <span
                             title={`该日有 ${s.reviewDueCount} 份 15 天到期复习文件`}
-                            className="shrink-0 whitespace-nowrap rounded bg-amber-500/15 px-1 py-0.5 font-mono text-[9px] leading-none font-semibold text-amber-700 tabular-nums dark:text-amber-400"
+                            className="shrink-0 whitespace-nowrap rounded bg-[var(--warm-soft)] px-1 py-0.5 font-mono text-[9px] leading-none font-semibold text-[var(--warm)] tabular-nums"
                           >
                             复{s.reviewDueCount}
                           </span>
@@ -333,14 +343,13 @@ export const CalendarView: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Inline Clickable File Chips */}
                     <div className="mt-1 flex min-h-0 flex-1 flex-col gap-1 overflow-hidden">
                       {s?.filesPreview.slice(0, 2).map((fp) => (
                         <InlineFilePill key={fp.id} file={fp} compact />
                       ))}
                       {s && s.fileCount > 2 && (
-                        <span className="px-1 font-mono text-[10px] text-[var(--text-muted)]">
-                          +{s.fileCount - 2}
+                        <span className="px-1 font-mono text-[10px] font-medium text-[var(--accent)]">
+                          +{s.fileCount - 2} 份
                         </span>
                       )}
                       {(!s || s.fileCount === 0) && s?.hasNote && (
@@ -350,12 +359,11 @@ export const CalendarView: React.FC = () => {
                       )}
                     </div>
 
-                    {/* Micro Footer */}
                     {s && (s.taskTotal > 0 || s.focusMinutes > 0) && (
                       <div className="mt-auto flex items-center justify-between pt-0.5 font-mono text-[9px] text-[var(--text-muted)] tabular-nums">
                         {s.taskTotal > 0 ? (
                           <span>
-                            {s.taskCompleted}/{s.taskTotal}
+                            ✓ {s.taskCompleted}/{s.taskTotal}
                           </span>
                         ) : (
                           <span />
@@ -370,29 +378,27 @@ export const CalendarView: React.FC = () => {
           </AnimatePresence>
         </div>
 
-        {/* Quiet Legend */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-2.5 text-[11px] text-[var(--text-muted)]">
           <div className="flex items-center gap-4">
             <span>点击格内文件名直接用系统程序打开</span>
             <span className="inline-flex items-center gap-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600/75" />
-              笔记
+              <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+              笔记足迹
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="rounded bg-amber-500/15 px-1 font-mono text-[9px] font-semibold text-amber-700 dark:text-amber-400">
+              <span className="rounded bg-[var(--warm-soft)] px-1 font-mono text-[9px] font-semibold text-[var(--warm)]">
                 复
               </span>
               15天到期
             </span>
           </div>
-          <span>拖入文件即归档至选中日期</span>
+          <span>拖入文件即归档至当前选中日期</span>
         </div>
       </div>
 
-      {/* RIGHT: Live Editable Panel for ANY Selected Day */}
-      <aside className="studio-panel flex w-full shrink-0 flex-col overflow-hidden rounded-lg min-[1160px]:w-[380px] xl:w-[430px]">
-        {/* Header */}
-        <div className="border-b border-[var(--border-hairline)] px-4 py-3.5">
+      {/* RIGHT: Live Editable Panel for Selected Day */}
+      <aside className="studio-panel flex w-full shrink-0 flex-col overflow-hidden rounded-xl min-[1160px]:w-[385px] xl:w-[435px]">
+        <div className="border-b border-[var(--border-hairline)] bg-gradient-to-r from-[#f2f8f4] to-[#fbfcfa] px-4 py-3.5 dark:from-[#18231e] dark:to-[#1a221f]">
           <div className="flex items-center justify-between gap-2">
             <div>
               <div className="flex items-center gap-2">
@@ -400,7 +406,7 @@ export const CalendarView: React.FC = () => {
                   {selectedCalendarDate}
                 </h2>
                 {selectedCalendarDate === today && (
-                  <span className="rounded border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-primary)]">
+                  <span className="rounded-md bg-[var(--accent)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-fg)]">
                     今天
                   </span>
                 )}
@@ -415,7 +421,7 @@ export const CalendarView: React.FC = () => {
                 type="button"
                 onClick={() => stepSelectedDay(-1)}
                 title="前一天"
-                className="flex h-7 w-7 items-center justify-center rounded border border-[var(--border-hairline)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
+                className="btn-hairline flex h-7 w-7 items-center justify-center rounded-md text-[var(--text-secondary)]"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
               </button>
@@ -423,7 +429,7 @@ export const CalendarView: React.FC = () => {
                 type="button"
                 onClick={() => stepSelectedDay(1)}
                 title="后一天"
-                className="flex h-7 w-7 items-center justify-center rounded border border-[var(--border-hairline)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
+                className="btn-hairline flex h-7 w-7 items-center justify-center rounded-md text-[var(--text-secondary)]"
               >
                 <ChevronRight className="h-3.5 w-3.5" />
               </button>
@@ -434,7 +440,7 @@ export const CalendarView: React.FC = () => {
             <button
               type="button"
               onClick={() => pickAndAddFilesToDate(selectedCalendarDate)}
-              className="btn-ink inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md px-3 text-xs font-medium"
+              className="btn-sage inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-medium"
             >
               <FolderPlus className="h-3.5 w-3.5" />
               向该日添加文件
@@ -442,9 +448,9 @@ export const CalendarView: React.FC = () => {
             <button
               type="button"
               onClick={() => setNewFileOpen((v) => !v)}
-              className="btn-hairline inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium"
+              className="btn-hairline inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-medium"
             >
-              <FilePlus2 className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
+              <FilePlus2 className="h-3.5 w-3.5 text-[var(--accent)]" />
               新建文档
             </button>
           </div>
@@ -462,11 +468,11 @@ export const CalendarView: React.FC = () => {
                   <input
                     value={newFileName}
                     onChange={(e) => setNewFileName(e.target.value)}
-                    placeholder="新文件名（如：章节笔记.md）"
+                    placeholder="新文件名（如：章节复盘.md）"
                     autoFocus
-                    className="flex-1 rounded border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs outline-none focus:border-[var(--border-strong)] focus:bg-[var(--bg-surface)]"
+                    className="flex-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs outline-none focus:border-[var(--accent)]"
                   />
-                  <button type="submit" className="btn-ink rounded px-3 py-1.5 text-xs font-medium">
+                  <button type="submit" className="btn-sage rounded-md px-3 py-1.5 text-xs font-medium">
                     创建
                   </button>
                 </div>
@@ -475,22 +481,22 @@ export const CalendarView: React.FC = () => {
           </AnimatePresence>
         </div>
 
-        {/* Scrollable Editable Body */}
         <div className="flex-1 space-y-5 overflow-y-auto p-4">
-          {/* 1. Files for Selected Day */}
+          {/* 1. Files */}
           <section>
             <div className="mb-2 flex items-center justify-between">
-              <h3 className="text-xs font-semibold text-[var(--text-primary)]">
+              <h3 className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
+                <BookOpen className="h-3.5 w-3.5 text-[var(--accent)]" />
                 当日归档资料 ({dayDetail?.files.length ?? 0})
               </h3>
               <span className="font-mono text-[10px] text-[var(--text-muted)] tabular-nums">
-                复习日 {addDaysISO(selectedCalendarDate, 15)}
+                15天后 {addDaysISO(selectedCalendarDate, 15)}
               </span>
             </div>
 
             {(dayDetail?.files || []).length === 0 ? (
-              <div className="rounded-md border border-dashed border-[var(--border-hairline)] py-5 text-center text-xs text-[var(--text-muted)]">
-                {selectedCalendarDate} 暂无归档文件
+              <div className="rounded-lg border border-dashed border-[var(--border-hairline)] bg-[var(--bg-subtle)]/40 py-5 text-center text-xs text-[var(--text-muted)]">
+                {selectedCalendarDate} 暂无资料，拖拽文件即可补录
               </div>
             ) : (
               <div className="space-y-2">
@@ -501,24 +507,27 @@ export const CalendarView: React.FC = () => {
             )}
           </section>
 
-          {/* 2. Auto-Saving Daily Note */}
-          <section className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-3">
+          {/* 2. Daily Note */}
+          <section className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/55 p-3.5">
             <div className="mb-2 flex items-center justify-between">
-              <h3 className="text-xs font-semibold text-[var(--text-primary)]">当日学习笔记</h3>
+              <h3 className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
+                <Leaf className="h-3.5 w-3.5 text-[var(--accent)]" />
+                当日学习随笔
+              </h3>
               <div className="flex items-center gap-2">
                 {noteSaveStatus === "saving" && (
                   <span className="text-[10px] text-[var(--text-muted)]">保存中...</span>
                 )}
                 {noteSaveStatus === "saved" && (
-                  <span className="inline-flex items-center gap-0.5 text-[10px] text-emerald-700 dark:text-emerald-400">
+                  <span className="inline-flex items-center gap-0.5 text-[10px] font-medium text-[var(--accent)]">
                     <Check className="h-3 w-3" />
-                    已保存
+                    已自动保存
                   </span>
                 )}
                 <button
                   type="button"
                   onClick={() => persistNote(selectedCalendarDate, noteTitle, noteContent, noteMood)}
-                  className="btn-hairline inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px]"
+                  className="btn-hairline inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px]"
                 >
                   <Save className="h-2.5 w-2.5" />
                   保存
@@ -526,7 +535,7 @@ export const CalendarView: React.FC = () => {
               </div>
             </div>
 
-            <div className="mb-2 flex flex-wrap items-center gap-1">
+            <div className="mb-2 flex flex-wrap items-center gap-1.5">
               {MOODS.map((m) => (
                 <button
                   key={m}
@@ -536,10 +545,10 @@ export const CalendarView: React.FC = () => {
                     setNoteMood(m);
                   }}
                   className={cn(
-                    "rounded px-2 py-0.5 text-[10px] transition-colors",
+                    "rounded-md px-2 py-0.5 text-[10.5px] transition-all",
                     noteMood === m
-                      ? "bg-[var(--accent-ink)] text-[var(--accent-ink-fg)] font-medium"
-                      : "border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+                      ? "bg-[var(--accent)] font-medium text-[var(--accent-fg)]"
+                      : "border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--accent)]/40"
                   )}
                 >
                   {m}
@@ -553,8 +562,8 @@ export const CalendarView: React.FC = () => {
                 noteDirtyRef.current = true;
                 setNoteTitle(e.target.value);
               }}
-              placeholder="标题（选填）"
-              className="mb-2 w-full rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
+              placeholder="给今天起个温柔的小标题（选填）"
+              className="mb-2 w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
             />
             <textarea
               rows={4}
@@ -563,19 +572,20 @@ export const CalendarView: React.FC = () => {
                 noteDirtyRef.current = true;
                 setNoteContent(e.target.value);
               }}
-              placeholder="随时记录或修改这一天的学习总结、错题与收获..."
-              className="w-full resize-none rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs leading-relaxed text-[var(--text-secondary)] outline-none focus:border-[var(--border-strong)] focus:text-[var(--text-primary)]"
+              placeholder="随时记录或修改这一天的学习心得、错题反思与收获..."
+              className="w-full resize-none rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs leading-relaxed text-[var(--text-secondary)] outline-none focus:border-[var(--accent)] focus:text-[var(--text-primary)]"
             />
           </section>
 
-          {/* 3. Tasks for Selected Day */}
+          {/* 3. Tasks */}
           <section>
             <div className="mb-2 flex items-center justify-between">
               <h3 className="text-xs font-semibold text-[var(--text-primary)]">
-                当日任务 ({dayDetail?.tasks.filter((t) => t.completed).length ?? 0}/{dayDetail?.tasks.length ?? 0})
+                当日小目标 ({dayDetail?.tasks.filter((t) => t.completed).length ?? 0}/{dayDetail?.tasks.length ?? 0})
               </h3>
               {dayDetail && dayDetail.focusMinutes > 0 && (
-                <span className="font-mono text-[11px] text-[var(--text-muted)] tabular-nums">
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--sky)] tabular-nums">
+                  <Clock className="h-3 w-3" />
                   专注 {dayDetail.focusMinutes}m
                 </span>
               )}
@@ -585,13 +595,10 @@ export const CalendarView: React.FC = () => {
               <input
                 value={newTaskText}
                 onChange={(e) => setNewTaskText(e.target.value)}
-                placeholder={`添加 ${selectedCalendarDate} 任务...`}
-                className="flex-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs outline-none focus:border-[var(--border-strong)] focus:bg-[var(--bg-surface)]"
+                placeholder={`为 ${selectedCalendarDate} 添加任务...`}
+                className="flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs outline-none focus:border-[var(--accent)] focus:bg-[var(--bg-surface)]"
               />
-              <button
-                type="submit"
-                className="btn-ink flex h-7.5 w-7.5 items-center justify-center rounded-md"
-              >
+              <button type="submit" className="btn-sage flex h-7.5 w-7.5 items-center justify-center rounded-lg">
                 <Plus className="h-3.5 w-3.5" />
               </button>
             </form>
@@ -605,12 +612,11 @@ export const CalendarView: React.FC = () => {
                       await api.toggleDailyTask(t.id);
                       refreshAll();
                     }}
-                    className="text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                   >
                     {t.completed ? (
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[var(--text-primary)]" />
+                      <CheckCircle2 className="h-4 w-4 text-[var(--accent)]" />
                     ) : (
-                      <Circle className="h-3.5 w-3.5" />
+                      <Circle className="h-4 w-4 text-[var(--border-strong)] hover:text-[var(--accent)]" />
                     )}
                   </button>
 
@@ -628,7 +634,7 @@ export const CalendarView: React.FC = () => {
                           if (e.key === "Escape") setEditingTaskId(null);
                         }}
                         autoFocus
-                        className="flex-1 rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-0.5 text-xs outline-none"
+                        className="flex-1 rounded border border-[var(--accent)] bg-[var(--bg-surface)] px-2 py-0.5 text-xs outline-none"
                       />
                       <button
                         type="button"
@@ -638,7 +644,7 @@ export const CalendarView: React.FC = () => {
                           setEditingTaskId(null);
                           refreshAll();
                         }}
-                        className="btn-ink rounded px-2 py-0.5 text-[10px]"
+                        className="btn-sage rounded px-2 py-0.5 text-[10px]"
                       >
                         存
                       </button>
@@ -663,7 +669,7 @@ export const CalendarView: React.FC = () => {
                           setEditingTaskId(t.id);
                           setEditingTaskText(t.title);
                         }}
-                        className="rounded p-1 text-[var(--text-muted)] opacity-0 hover:text-[var(--text-primary)] group-hover:opacity-100"
+                        className="rounded p-1 text-[var(--text-muted)] opacity-0 hover:text-[var(--accent)] group-hover:opacity-100"
                       >
                         <Pencil className="h-3 w-3" />
                       </button>
@@ -673,7 +679,7 @@ export const CalendarView: React.FC = () => {
                           await api.deleteDailyTask(t.id);
                           refreshAll();
                         }}
-                        className="rounded p-1 text-[var(--text-muted)] opacity-0 hover:text-rose-600 group-hover:opacity-100"
+                        className="rounded p-1 text-[var(--text-muted)] opacity-0 hover:text-[#b04b38] group-hover:opacity-100"
                       >
                         <Trash2 className="h-3 w-3" />
                       </button>
@@ -684,10 +690,11 @@ export const CalendarView: React.FC = () => {
             </div>
           </section>
 
-          {/* 4. Due Reviews on This Day */}
+          {/* 4. Due Reviews */}
           {dayDetail && dayDetail.reviewDueFiles.length > 0 && (
-            <section className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 p-3">
-              <h3 className="mb-2 text-xs font-semibold text-amber-700 dark:text-amber-400">
+            <section className="rounded-lg border border-[var(--warm)]/25 bg-[var(--warm-soft)]/50 p-3">
+              <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[var(--warm)]">
+                <BellRing className="h-3.5 w-3.5" />
                 该日 15 天到期复习 ({dayDetail.reviewDueFiles.length})
               </h3>
               <div className="space-y-2">

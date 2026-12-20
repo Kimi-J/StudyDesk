@@ -7,6 +7,7 @@ import {
   Copy,
   FolderOpen,
   Pencil,
+  Sparkles,
   Trash2,
   X,
 } from "lucide-react";
@@ -16,8 +17,8 @@ import { useWorkbench } from "../context/WorkbenchContext";
 import { api } from "../lib/backend";
 
 /**
- * Quiet clickable filename chip for calendar cells & compact lists.
- * Clicking ALWAYS launches the real file on disk via Windows default app.
+ * Fresh, soft-tinted clickable filename pill for calendar cells & compact lists.
+ * Clicking ALWAYS opens the actual file on disk via Windows default app.
  */
 export const InlineFilePill: React.FC<{
   file: Pick<CalendarFilePreview, "id" | "fileName" | "extension" | "storedPath">;
@@ -34,21 +35,21 @@ export const InlineFilePill: React.FC<{
         e.stopPropagation();
         openFileInSystem(file.id, file.fileName);
       }}
-      title={`点击直接用系统默认程序打开实际文件：${file.fileName}\n路径：${file.storedPath}\n（编辑并保存直接生效）`}
+      title={`点击用系统默认程序直接打开实际文件：${file.fileName}\n路径：${file.storedPath}\n（在 Word / WPS 中编辑保存直接生效）`}
       className={cn(
-        "group inline-flex max-w-full items-center rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-left transition-colors duration-120",
-        "hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] text-[var(--text-primary)]",
+        "group inline-flex max-w-full items-center rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 text-left transition-all duration-140",
+        "hover:border-[var(--accent)]/45 hover:bg-[var(--accent-soft)]/50 hover:text-[var(--accent)] text-[var(--text-primary)]",
         compact ? "gap-1 px-1.5 py-0.5 text-[10.5px] leading-4" : "gap-1.5 px-2 py-1 text-xs",
         className
       )}
     >
       <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", style.dot)} />
-      <span className="min-w-0 flex-1 truncate font-normal group-hover:underline underline-offset-2">
+      <span className="min-w-0 flex-1 truncate font-medium group-hover:underline underline-offset-2">
         {file.fileName}
       </span>
       <ArrowUpRight
         className={cn(
-          "h-2.5 w-2.5 shrink-0 text-[var(--text-muted)] transition-opacity",
+          "h-2.5 w-2.5 shrink-0 text-[var(--accent)] transition-opacity",
           compact ? "hidden group-hover:inline-block" : "opacity-0 group-hover:opacity-100"
         )}
       />
@@ -66,8 +67,8 @@ interface FileItemRowProps {
 }
 
 /**
- * Editorial, quiet-luxury file row.
- * Clicking the filename immediately opens the actual file on disk in its native Windows app.
+ * Tactile, serene file item row.
+ * Clicking the filename opens the real file on disk with Windows default application.
  */
 export const FileItemRow: React.FC<FileItemRowProps> = ({
   file,
@@ -129,7 +130,7 @@ export const FileItemRow: React.FC<FileItemRowProps> = ({
       pushToast({
         type: "success",
         title: "已更新文件信息",
-        description: dateChanged ? `已移动归档至 ${draftStudyDate}` : "文件名与备注已同步",
+        description: dateChanged ? `已移至 ${draftStudyDate} 日历档案` : "文件名与备注均已同步",
       });
     } catch (err) {
       pushToast({ type: "error", title: "更新失败", description: String(err) });
@@ -148,7 +149,7 @@ export const FileItemRow: React.FC<FileItemRowProps> = ({
       pushToast({
         type: "info",
         title: `已移除 ${file.fileName}`,
-        description: deleteDisk && file.storageMode === "vault" ? "本地仓库副本已删除" : "仅移除索引记录",
+        description: deleteDisk && file.storageMode === "vault" ? "本地仓库副本已同步删除" : "仅移除索引记录",
       });
     } catch (err) {
       pushToast({ type: "error", title: "删除失败", description: String(err) });
@@ -174,51 +175,51 @@ export const FileItemRow: React.FC<FileItemRowProps> = ({
       initial={{ opacity: 0, y: 4 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -4 }}
-      transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
-      className="group rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2.5 transition-colors hover:border-[var(--border-strong)]"
+      transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+      className="group rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 transition-all duration-150 hover:border-[var(--accent)]/35 hover:shadow-xs"
     >
-      <div className="flex items-start gap-2.5">
-        {/* Monochrome Extension Tag with Tiny Semantic Dot */}
+      <div className="flex items-start gap-3">
+        {/* Soft Watercolor File Type Pill */}
         <button
           type="button"
           onClick={() => openFileInSystem(file.id, file.fileName)}
           title="使用系统默认程序打开实际文件"
           className={cn(
-            "mt-0.5 flex h-6 shrink-0 items-center gap-1.5 rounded px-1.5 font-mono text-[10px] font-medium tracking-wider transition-colors hover:border-[var(--border-strong)]",
+            "mt-0.5 flex h-7 w-10 shrink-0 items-center justify-center rounded-md font-mono text-[10px] font-semibold tracking-wider transition-transform active:scale-95",
             style.bg,
             style.text
           )}
         >
-          <span className={cn("h-1.5 w-1.5 rounded-full", style.dot)} />
-          <span>{style.label}</span>
+          {style.label}
         </button>
 
         {/* Filename & Calm Metadata */}
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={() => openFileInSystem(file.id, file.fileName)}
-              title={`点击直接用系统默认程序打开实际文件（编辑后 Ctrl+S 直接生效）\n实际路径：${file.storedPath}`}
-              className="group/name inline-flex max-w-full items-center gap-1 text-left text-[13.5px] font-medium text-[var(--text-primary)]"
+              title={`点击直接用系统默认程序打开实际文件（修改并保存直接生效）\n实际路径：${file.storedPath}`}
+              className="group/name inline-flex max-w-full items-center gap-1 text-left text-[13.5px] font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent)]"
             >
               <span className="truncate group-hover/name:underline underline-offset-4">{file.fileName}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] opacity-50 transition-all group-hover/name:translate-x-0.5 group-hover/name:-translate-y-0.5 group-hover/name:text-[var(--text-primary)] group-hover/name:opacity-100" />
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--accent)] opacity-55 transition-all group-hover/name:translate-x-0.5 group-hover/name:-translate-y-0.5 group-hover/name:opacity-100" />
             </button>
 
             {file.externallyModified && (
               <span
-                title="已在外部软件（如 Word / WPS）编辑保存，系统已自动同步新哈希"
-                className="rounded border border-emerald-600/20 bg-emerald-500/8 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-400"
+                title="已在 Word / WPS 等外部软件中编辑保存，最新内容与哈希已同步"
+                className="inline-flex items-center gap-1 rounded-md bg-[var(--accent-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--accent)]"
               >
-                已编辑
+                <Sparkles className="h-2.5 w-2.5" />
+                已编辑保存
               </span>
             )}
 
             {!file.fileExists && (
               <span
                 title={`磁盘未找到文件：${file.storedPath}`}
-                className="inline-flex items-center gap-1 rounded border border-rose-600/25 bg-rose-500/8 px-1.5 py-0.5 text-[10px] font-medium text-rose-700 dark:text-rose-400"
+                className="inline-flex items-center gap-1 rounded-md bg-[#fbeee9] px-1.5 py-0.5 text-[10px] font-medium text-[#b04b38] dark:bg-rose-500/15 dark:text-rose-300"
               >
                 <AlertTriangle className="h-2.5 w-2.5" />
                 缺失
@@ -228,18 +229,18 @@ export const FileItemRow: React.FC<FileItemRowProps> = ({
 
           <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-[var(--text-muted)] tabular-nums">
             <span>{formatBytes(file.fileSize)}</span>
-            {showStudyDate && <span>归档 {file.studyDate}</span>}
+            {showStudyDate && <span>归档于 {file.studyDate}</span>}
             {showReviewDue && (
               <span
                 className={cn(
                   file.reviewStatus === "completed"
-                    ? "text-emerald-700/85 dark:text-emerald-400/85"
-                    : "text-[var(--text-secondary)]"
+                    ? "text-[var(--accent)]"
+                    : "text-[var(--warm)]"
                 )}
               >
                 {file.reviewStatus === "completed"
                   ? `已复习 ${file.reviewCount} 次`
-                  : `复习 ${file.reviewDueDate}`}
+                  : `15天复习 ${file.reviewDueDate}`}
               </span>
             )}
             {file.sha256 && (
@@ -249,7 +250,7 @@ export const FileItemRow: React.FC<FileItemRowProps> = ({
                 title={`复制完整 SHA-256: ${file.sha256}`}
                 className="inline-flex items-center gap-1 font-mono text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               >
-                <span>{file.sha256.slice(0, 8)}</span>
+                <span>#{file.sha256.slice(0, 8)}</span>
                 <Copy className="h-2.5 w-2.5 opacity-60" />
               </button>
             )}
@@ -264,7 +265,7 @@ export const FileItemRow: React.FC<FileItemRowProps> = ({
                 .map((tag) => (
                   <span
                     key={tag}
-                    className="rounded border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1.5 py-0.2 text-[10px] text-[var(--text-secondary)]"
+                    className="rounded-md bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-secondary)]"
                   >
                     {tag}
                   </span>
@@ -276,25 +277,25 @@ export const FileItemRow: React.FC<FileItemRowProps> = ({
           )}
         </div>
 
-        {/* Quiet Ghost Actions */}
-        <div className="flex shrink-0 items-center gap-0.5">
+        {/* Serene Tactile Actions */}
+        <div className="flex shrink-0 items-center gap-1">
           {extraRight}
 
           <button
             type="button"
             onClick={() => openFileInSystem(file.id, file.fileName)}
-            title="用系统默认程序打开实际文件"
-            className="btn-hairline inline-flex h-7 items-center gap-1 rounded px-2 text-[11px] font-medium"
+            title="用系统默认程序打开实际文件（编辑保存直接生效）"
+            className="btn-sage-soft inline-flex h-7.5 items-center gap-1 rounded-md px-2.5 text-[11px] font-semibold"
           >
             <span>打开</span>
-            <ArrowUpRight className="h-3 w-3 opacity-70" />
+            <ArrowUpRight className="h-3 w-3" />
           </button>
 
           <button
             type="button"
             onClick={() => revealFileInExplorer(file.id)}
             title="在资源管理器中定位实际文件"
-            className="flex h-7 w-7 items-center justify-center rounded text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+            className="flex h-7.5 w-7.5 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
           >
             <FolderOpen className="h-3.5 w-3.5" />
           </button>
@@ -304,8 +305,8 @@ export const FileItemRow: React.FC<FileItemRowProps> = ({
               <button
                 type="button"
                 onClick={startEdit}
-                title="编辑文件名、备注、标签或归档日期"
-                className="flex h-7 w-7 items-center justify-center rounded text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                title="重命名、编辑备注或调整归档日期"
+                className="flex h-7.5 w-7.5 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
               >
                 <Pencil className="h-3.5 w-3.5" />
               </button>
@@ -316,7 +317,7 @@ export const FileItemRow: React.FC<FileItemRowProps> = ({
                   setEditing(false);
                 }}
                 title="移除文件"
-                className="flex h-7 w-7 items-center justify-center rounded text-[var(--text-muted)] transition-colors hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400"
+                className="flex h-7.5 w-7.5 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[#fbeee9] hover:text-[#b04b38] dark:hover:bg-rose-500/15 dark:hover:text-rose-300"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
@@ -332,59 +333,59 @@ export const FileItemRow: React.FC<FileItemRowProps> = ({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.16 }}
+            transition={{ duration: 0.18 }}
             className="overflow-hidden"
           >
-            <div className="mt-2.5 space-y-2.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3">
+            <div className="mt-3 space-y-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3">
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-[11px] text-[var(--text-muted)]">文件名（同步重命名磁盘文件）</label>
+                  <label className="mb-1 block text-[11px] text-[var(--text-secondary)]">文件名（同步重命名磁盘文件）</label>
                   <input
                     value={draftName}
                     onChange={(e) => setDraftName(e.target.value)}
-                    className="w-full rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
+                    className="w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-[11px] text-[var(--text-muted)]">标签（逗号分隔）</label>
+                  <label className="mb-1 block text-[11px] text-[var(--text-secondary)]">标签（逗号分隔）</label>
                   <input
                     value={draftTags}
                     onChange={(e) => setDraftTags(e.target.value)}
                     placeholder="如：高数, 错题"
-                    className="w-full rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
+                    className="w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-[11px] text-[var(--text-muted)]">归档日期</label>
+                  <label className="mb-1 block text-[11px] text-[var(--text-secondary)]">归档日期</label>
                   <input
                     type="date"
                     value={draftStudyDate}
                     onChange={(e) => setDraftStudyDate(e.target.value)}
-                    className="w-full rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
+                    className="w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-[11px] text-[var(--text-muted)]">计划复习日期（默认 +15 天）</label>
+                  <label className="mb-1 block text-[11px] text-[var(--text-secondary)]">计划复习日期（默认 +15 天）</label>
                   <input
                     type="date"
                     value={draftReviewDue}
                     onChange={(e) => setDraftReviewDue(e.target.value)}
-                    className="w-full rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
+                    className="w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-[11px] text-[var(--text-muted)]">备注</label>
+                <label className="mb-1 block text-[11px] text-[var(--text-secondary)]">学习 / 复习备注</label>
                 <textarea
                   rows={2}
                   value={draftNote}
                   onChange={(e) => setDraftNote(e.target.value)}
-                  placeholder="记录本文件重点或复习提问..."
-                  className="w-full resize-none rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
+                  placeholder="写下本资料的重点、疑问或复习心得..."
+                  className="w-full resize-none rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -396,7 +397,7 @@ export const FileItemRow: React.FC<FileItemRowProps> = ({
                   <button
                     type="button"
                     onClick={() => setEditing(false)}
-                    className="inline-flex items-center gap-1 rounded px-2.5 py-1 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+                    className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
                   >
                     <X className="h-3 w-3" />
                     取消
@@ -405,10 +406,10 @@ export const FileItemRow: React.FC<FileItemRowProps> = ({
                     type="button"
                     disabled={busy}
                     onClick={handleSaveEdit}
-                    className="btn-ink inline-flex items-center gap-1 rounded px-3 py-1 text-xs font-medium disabled:opacity-50"
+                    className="btn-sage inline-flex items-center gap-1 rounded-md px-3 py-1 text-xs font-medium disabled:opacity-50"
                   >
                     <Check className="h-3 w-3" />
-                    保存
+                    保存修改
                   </button>
                 </div>
               </div>
@@ -427,13 +428,13 @@ export const FileItemRow: React.FC<FileItemRowProps> = ({
             transition={{ duration: 0.14 }}
             className="overflow-hidden"
           >
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-md border border-rose-600/20 bg-rose-500/[0.05] px-3 py-2 text-xs">
-              <span className="text-[var(--text-primary)]">移除「{file.fileName}」？</span>
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#e7c4b8] bg-[#fdf5f2] px-3 py-2 text-xs dark:border-rose-500/25 dark:bg-rose-950/25">
+              <span className="text-[#8f3f2d] dark:text-rose-200">确定移除「{file.fileName}」？</span>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(false)}
-                  className="rounded px-2 py-1 text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+                  className="rounded-md px-2 py-1 text-[var(--text-secondary)] hover:bg-white/70 dark:hover:bg-white/10"
                 >
                   取消
                 </button>
@@ -441,7 +442,7 @@ export const FileItemRow: React.FC<FileItemRowProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={() => handleDelete(false)}
-                  className="btn-hairline rounded px-2.5 py-1 font-medium"
+                  className="btn-hairline rounded-md px-2.5 py-1 font-medium"
                 >
                   仅删记录
                 </button>
@@ -450,7 +451,7 @@ export const FileItemRow: React.FC<FileItemRowProps> = ({
                     type="button"
                     disabled={busy}
                     onClick={() => handleDelete(true)}
-                    className="rounded bg-rose-600 px-2.5 py-1 font-medium text-white hover:bg-rose-500"
+                    className="rounded-md bg-[#b8523e] px-2.5 py-1 font-medium text-white hover:bg-[#a34532]"
                   >
                     同时删除本地文件
                   </button>
